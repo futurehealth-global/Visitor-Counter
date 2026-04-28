@@ -1,0 +1,25 @@
+services:
+  web:
+    build: ./app
+    ports:
+      - "80:5000"
+    environment:
+      - DATABASE_URL=postgresql://quickpay:password@db:5432/quickpay
+    depends_on:
+      - db
+    restart: unless-stopped
+    volumes:
+      - ./app/public:/app/public
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=quickpay
+      - POSTGRES_USER=quickpay
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

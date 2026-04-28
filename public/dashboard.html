@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickPay1 - Digital Banking</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        secondary: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+    <!-- Your existing header component -->
+    <div class="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-primary-500 to-primary-600 rounded-xl flex items-center justify-center">
+                        <i data-feather="credit-card" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800 dark:text-white">QuickPay1</h1>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Digital Banking</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="text-right">
+                        <p class="text-sm font-medium text-gray-700 dark:text-gray-300" id="userName">Loading...</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400" id="userAccount">Account: ...</p>
+                    </div>
+                    <button id="logoutBtn" class="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors">
+                        <i data-feather="log-out" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Your existing navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex space-x-1 overflow-x-auto py-2">
+                <button data-tab="dashboard" class="tab-btn flex-shrink-0 px-4 py-2 rounded-lg text-sm font-medium bg-primary-100 text-primary-700 dark:bg-primary-900 dark:text-primary-300">
+                    <i data-feather="home" class="w-4 h-4 mr-2"></i>
+                    Dashboard
+                </button>
+                <button data-tab="forex" class="tab-btn flex-shrink-0 px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 transition-colors">
+                    <i data-feather="refresh-cw" class="w-4 h-4 mr-2"></i>
+                    Forex
+                </button>
+                <button data-tab="school" class="tab-btn flex-shrink-0 px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 transition-colors">
+                    <i data-feather="book" class="w-4 h-4 mr-2"></i>
+                    School Fees
+                </button>
+                <button data-tab="transactions" class="tab-btn flex-shrink-0 px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 transition-colors">
+                    <i data-feather="list" class="w-4 h-4 mr-2"></i>
+                    Transactions
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-6 max-w-md">
+        <!-- Dashboard Tab Content -->
+        <div id="dashboard-tab" class="tab-content">
+            <!-- Your existing balance card and quick actions -->
+            <div class="balance-glow bg-gradient-to-r from-primary-500 via-primary-600 to-primary-700 rounded-2xl p-6 shadow-xl text-white mb-8 transform transition-all hover:scale-[1.01]">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm opacity-90">Available Balance</p>
+                        <h1 class="text-4xl font-extrabold mt-1 tracking-tight sparkle">
+                            ₦<span class="count-up" data-target="0">0</span>
+                        </h1>
+                    </div>
+                    <button class="theme-toggle p-2 rounded-full bg-white/10 hover:bg-white/20 transition-all hover:scale-110">
+                        <i data-feather="moon" class="hidden dark:block w-4 h-4"></i>
+                        <i data-feather="sun" class="dark:hidden w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="flex justify-between mt-8">
+                    <div>
+                        <p class="text-xs opacity-80">Account Number</p>
+                        <p class="font-medium" id="accountNumber">...</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs opacity-80">Bank</p>
+                        <p class="font-medium">QuickPay1</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Your existing quick actions grid -->
+            <div class="grid grid-cols-4 gap-3 mb-8">
+                <button data-action="transfer" class="quick-action flex flex-col items-center justify-center p-3 rounded-xl bg-white dark:bg-gray-800 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center mb-2">
+                        <i data-feather="arrow-up-right" class="text-primary-600 dark:text-primary-400"></i>
+                    </div>
+                    <span class="text-xs font-medium">Transfer</span>
+                </button>
+                <button data-action="withdraw" class="quick-action flex flex-col items-center justify-center p-3 rounded-xl bg-white dark:bg-gray-800 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center mb-2">
+                        <i data-feather="dollar-sign" class="text-primary-600 dark:text-primary-400"></i>
+                    </div>
+                    <span class="text-xs font-medium">Withdraw</span>
+                </button>
+                <button data-action="airtime" class="quick-action flex flex-col items-center justify-center p-3 rounded-xl bg-white dark:bg-gray-800 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center mb-2">
+                        <i data-feather="smartphone" class="text-primary-600 dark:text-primary-400"></i>
+                    </div>
+                    <span class="text-xs font-medium">Airtime</span>
+                </button>
+                <button data-tab="forex" class="tab-switch flex flex-col items-center justify-center p-3 rounded-xl bg-white dark:bg-gray-800 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center mb-2">
+                        <i data-feather="refresh-cw" class="text-primary-600 dark:text-primary-400"></i>
+                    </div>
+                    <span class="text-xs font-medium">Forex</span>
+                </button>
+            </div>
+
+            <!-- Your existing transactions section -->
+            <div class="mb-8">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-gray-800 dark:text-white">Recent Transactions</h2>
+                    <button data-tab="transactions" class="tab-switch text-sm font-medium text-primary-600 dark:text-primary-400 hover:underline">See All</button>
+                </div>
+                <div id="recentTransactions" class="space-y-3">
+                    <!-- Transactions will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Other tabs (will be loaded dynamically) -->
+        <div id="forex-tab" class="tab-content hidden">
+            <!-- Forex content loaded by dashboard.js -->
+        </div>
+
+        <div id="school-tab" class="tab-content hidden">
+            <!-- School content loaded by dashboard.js -->
+        </div>
+
+        <div id="transactions-tab" class="tab-content hidden">
+            <!-- Transactions content loaded by dashboard.js -->
+        </div>
+    </main>
+
+    <!-- Your existing modals -->
+    <div id="transferModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 w-full max-w-md">
+            <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-4">Transfer Money</h3>
+            <form id="transferForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Amount</label>
+                    <input type="number" id="transferAmount" required 
+                           class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                           placeholder="Enter amount">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Recipient Account</label>
+                    <input type="text" id="transferRecipient" required 
+                           class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                           placeholder="Enter account number">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Description</label>
+                    <input type="text" id="transferDescription" 
+                           class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                           placeholder="Optional description">
+                </div>
+                <div class="flex space-x-3">
+                    <button type="button" onclick="dashboard.closeModal('transferModal')" 
+                            class="flex-1 px-4 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" 
+                            class="flex-1 px-4 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors">
+                        Transfer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Include the combined dashboard.js -->
+    <script src="dashboard.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
